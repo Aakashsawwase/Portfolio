@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #000205;
+  --foreground: #e8f1ef;
+  --card: #00070f4d;
+  --card-foreground: #e8f1ef;
+  --primary: #ff2d39;
+  --primary-foreground: #ffffff;
+  --secondary: #f79200;
+  --secondary-foreground: #000205;
+  --muted: #010d16;
+  --muted-foreground: #98a09e;
+  --accent: #f79200;
+  --border: #08182280;
+  --ring: #ff2d3999;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+/* Cyber Grid background */
+.cyber-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.dark .cyber-grid {
+  background-image: linear-gradient(rgba(100, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Glassmorphism card */
+.glassmorphism {
+  background: rgba(2, 9, 18, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 45, 57, 0.2);
+}
+
+.glassmorphism:hover {
+  border-color: rgba(255, 45, 57, 0.45);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #ffffff 10%, #ff4d58 60%, #f79200 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #ffffff 10%, #fbbf24 60%, #f79200 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000205;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff2d39;
+}
+
+/* Interactive letter flip styling */
+.flip-char-container {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.15em;
+  vertical-align: bottom;
+  cursor: default;
+}
+
+.flip-char-inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.flip-char-container:hover .flip-char-inner {
+  transform: translateY(-50%);
+}
+
+.flip-char-item {
+  display: block;
+  line-height: 1.15em;
+  user-select: none;
+}
